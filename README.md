@@ -65,4 +65,4 @@ This is a multi-year, self-directed research and development project to architec
 
 ---
 * [Resume.pdf](./Resume.pdf)
-* [Skills-Matrix.pdf](./Skills-Matrix.pdf)
+* [Skills Matrix.pdf](./Skills%20Matrix.pdf)
