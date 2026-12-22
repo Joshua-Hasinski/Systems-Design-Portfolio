@@ -1,18 +1,18 @@
 # Systems Architecture, Industrial Controls & Metrology Portfolio — Joshua Hasinski
 
-Hands-on **Precision Metrology / Electro-Mechanical Technician** and **Systems & Data Pipeline Architect** based in Northeast Ohio (`Munroe Falls / Akron, OH`). This repository pairs shop-floor industrial controls, optical/dimensional inspection, and safety-interlock engineering with a `1,961,768`-word (`707`-document) Model-Based Systems Engineering (MBSE) specification corpus and live production ETL infrastructure ([summitb2bdata.com](https://summitb2bdata.com)).
+Hands-on **Precision Metrology / Electro-Mechanical Technician** and **Systems & Data Pipeline Architect** based in Northeast Ohio (`Munroe Falls / Akron, OH`). This repository pairs shop-floor industrial controls, optical/dimensional inspection, and safety-interlock engineering with a `532,873`-word (`202`-document) Model-Based Systems Engineering (MBSE) specification corpus and live production ETL infrastructure ([summitb2bdata.com](https://summitb2bdata.com)).
 
 ---
 
 ## Quick Navigation — Primary Portfolio Artifacts
 - **[Updated Technical Resume (`Resume.pdf`)](Resume.pdf)** — Siemens Sinumerik 828D precision grinding & Mitutoyo 2-axis optical metrology (Harvey Performance), regulated LOTO/HAZMAT operations (GOJO), Cloudflare D1 SQL data feeds, and Kent State DI Hub sensor/CAD prototyping.
-- **[Verified Engineering Competency Atlas (`Engineering_Competency_Atlas_2027.md`)](Engineering_Competency_Atlas_2027.md)** — Granular O*NET / Lightcast static audit verifying **`130` engineering competencies** and **`264` total technical credentials** (ISO/IEC/IEEE standards, mixed-signal AFEs/ICs, industrial fieldbuses, and engineering polymers/alloys).
+- **[Verified Engineering Competency Atlas (`Engineering_Competency_Atlas_2027.md`)](Engineering_Competency_Atlas_2027.md)** — Granular O*NET / Lightcast static audit verifying **`135` engineering competencies across 13 disciplines** and **`203` total technical credentials** (ISO/IEC/IEEE standards, mixed-signal AFEs/ICs, industrial fieldbuses, and engineering polymers/alloys).
 - **[PLC & SCADA Functional Safety Interlock Cell (`PLC-SCADA-Safety-Interlock-Cell/`)](PLC-SCADA-Safety-Interlock-Cell/)** — IEC 61131-3 Structured Text (`CODESYS Control Win V3 x64`) + **Ignition 8.3 OPC-UA** tag/alarm package implementing ISO 13849 dual-channel E-Stop discrepancy detection, LOTO gate interlocks, `41.5 °C` / `20.0 A` trips, and anti-tie-down `R_TRIG` reset logic.
 - **[Legacy Executive Skills Matrix (`Skills Matrix.pdf`)](Skills%20Matrix.pdf)** — Condensed PDF overview.
 
 ---
 
-## System Knowledge Graph Snapshot (`700+` Technical Specifications)
+## System Knowledge Graph Snapshot
 ![Knowledge Graph Snapshot](knowledge-graph-view.png)
 
 ---
