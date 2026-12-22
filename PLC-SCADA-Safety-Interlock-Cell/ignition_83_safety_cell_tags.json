@@ -1,0 +1,96 @@
+{
+  "name": "SafetyCell_01",
+  "tagType": "Folder",
+  "tags": [
+    {
+      "name": "Coil_Temp_C",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Float4",
+      "opcServer": "CODESYS_SoftPLC",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.PLC_PRG.rCoilTempC",
+      "engUnit": "degC",
+      "alarms": [
+        {
+          "name": "Thermal_Trip_41_5C",
+          "mode": "AboveValue",
+          "setpointA": 41.5,
+          "priority": "Critical"
+        }
+      ]
+    },
+    {
+      "name": "Actuator_Current_A",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Float4",
+      "opcServer": "CODESYS_SoftPLC",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.PLC_PRG.rMotorCurrentA",
+      "engUnit": "A",
+      "alarms": [
+        {
+          "name": "Overcurrent_Shear_20A",
+          "mode": "AboveValue",
+          "setpointA": 20.0,
+          "priority": "Critical"
+        }
+      ]
+    },
+    {
+      "name": "LOTO_Gate_Closed",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Boolean",
+      "opcServer": "CODESYS_SoftPLC",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.PLC_PRG.xLotoGateClosed"
+    },
+    {
+      "name": "EStop_CH1_NC",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Boolean",
+      "opcServer": "CODESYS_SoftPLC",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.PLC_PRG.xEStopCh1_NC"
+    },
+    {
+      "name": "EStop_CH2_NC",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Boolean",
+      "opcServer": "CODESYS_SoftPLC",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.PLC_PRG.xEStopCh2_NC"
+    },
+    {
+      "name": "Safety_Relay_Energized",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Boolean",
+      "opcServer": "CODESYS_SoftPLC",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.PLC_PRG.xSafetyRelayOut"
+    },
+    {
+      "name": "Fault_Code_ID",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Int2",
+      "opcServer": "CODESYS_SoftPLC",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.PLC_PRG.iFaultCode"
+    },
+    {
+      "name": "HMI_Reset_PB",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Boolean",
+      "opcServer": "CODESYS_SoftPLC",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.PLC_PRG.xHmiResetBtn"
+    },
+    {
+      "name": "Sim_Inject_Fault_Mode",
+      "tagType": "AtomicTag",
+      "valueSource": "opc",
+      "dataType": "Int2",
+      "opcServer": "CODESYS_SoftPLC",
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.PLC_PRG.iSimInjectMode"
+    }
+  ]
+}
