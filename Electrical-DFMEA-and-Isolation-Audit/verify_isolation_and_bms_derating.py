@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 verify_isolation_and_bms_derating.py
-Automated Pre-Procurement Electrical DFMEA & IEC 60601-1 Isolation Test Suite.
+Automated Pre-Procurement Electrical DFMEA & IEC 61010-1 Reinforced Isolation Test Suite.
 Validates:
-  1. Single-component resistor-short fault leakage < 50.0 uA (IEC 60601-1 Type BF DC).
+  1. Single-component resistor-short fault leakage < 50.0 uA (IEC 61010-1 DC touch-current limit).
   2. BMS IC cell-stack bounds (catching TI BQ76920 2S undervoltage mismatch).
   3. I2C bus address uniqueness per multiplexer channel.
   4. Active-high Normally-Closed (NC) E-Stop wire-break fail-safe behavior.
@@ -44,7 +44,7 @@ def audit_bms_selection(ic_mpn: str, series_cells: int) -> Tuple[bool, str]:
         return False, f"UNKNOWN_MPN:{ic_mpn}"
     c_min, c_max = IC_CELL_BOUNDS[ic_mpn]
     if not (c_min <= series_cells <= c_max):
-        return False, f"DEP_HOLD: {ic_mpn} requires {c_min}S-{c_max}S, got {series_cells}S"
+        return False, f"DRH_HOLD: {ic_mpn} requires {c_min}S-{c_max}S, got {series_cells}S"
     return True, "PASS"
 
 
@@ -76,14 +76,14 @@ class TestElectricalDfmeaSuite(unittest.TestCase):
     def test_bq76920_2s_hold_caught(self) -> None:
         ok_bad, msg_bad = audit_bms_selection("BQ76920", series_cells=2)
         self.assertFalse(ok_bad)
-        self.assertIn("DEP_HOLD", msg_bad)
+        self.assertIn("DRH_HOLD", msg_bad)
         ok_good, _ = audit_bms_selection("BQ76920", series_cells=4)
         self.assertTrue(ok_good)
 
     def test_i2c_opt3001_address_strapping(self) -> None:
-        bad_bus = [("U1_OPT3001_L", 0, 0x44), ("U2_OPT3001_R", 0, 0x44)]
+        bad_bus = [("U1_OPT3001_A", 0, 0x44), ("U2_OPT3001_B", 0, 0x44)]
         self.assertEqual(len(audit_i2c_bus(bad_bus)), 1)
-        fixed_bus = [("U1_OPT3001_L", 0, 0x44), ("U2_OPT3001_R", 0, 0x45), ("U3_PCA9685", 0, 0x40)]
+        fixed_bus = [("U1_OPT3001_A", 0, 0x44), ("U2_OPT3001_B", 0, 0x45), ("U3_PCA9685", 0, 0x40)]
         self.assertEqual(len(audit_i2c_bus(fixed_bus)), 0)
 
     def test_wire_break_trips_safe_torque_off(self) -> None:
@@ -95,7 +95,7 @@ class TestElectricalDfmeaSuite(unittest.TestCase):
 if __name__ == "__main__":
     stage = HvLimiterStage(160.0, [5.1e6, 5.1e6, 5.1e6])
     print(f"[DFMEA-V&V] 160V 3x5.1M Nominal Leakage     : {stage.nominal_leakage_ua():.2f} uA (Guard < 12.0 uA)")
-    print(f"[DFMEA-V&V] 160V 1-Resistor-Shorted Leakage : {stage.worst_single_short_leakage_ua():.2f} uA (IEC 60601-1 Limit < 50.0 uA)")
+    print(f"[DFMEA-V&V] 160V 1-Resistor-Shorted Leakage : {stage.worst_single_short_leakage_ua():.2f} uA (IEC 61010-1 Limit < 50.0 uA)")
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestElectricalDfmeaSuite)
-    res = unittest.TextTestRunner(stream=sys.stdout, verbosity=2).run(suite)
+    res = unittest.TextTestRunner(stream=sys.stdout, verbosity=1).run(suite)
     sys.exit(0 if res.wasSuccessful() else 1)
