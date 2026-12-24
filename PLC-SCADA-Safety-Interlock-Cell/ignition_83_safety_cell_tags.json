@@ -15,7 +15,8 @@
           "name": "Thermal_Trip_41_5C",
           "mode": "AboveValue",
           "setpointA": 41.5,
-          "priority": "Critical"
+          "priority": "Critical",
+          "label": "Thermal Ceiling Breached (>=41.5 C)"
         }
       ]
     },
@@ -32,7 +33,8 @@
           "name": "Overcurrent_Shear_20A",
           "mode": "AboveValue",
           "setpointA": 20.0,
-          "priority": "Critical"
+          "priority": "Critical",
+          "label": "Actuator Overcurrent Shear (>=20.0 A)"
         }
       ]
     },
@@ -74,7 +76,37 @@
       "valueSource": "opc",
       "dataType": "Int2",
       "opcServer": "CODESYS_SoftPLC",
-      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.PLC_PRG.iFaultCode"
+      "opcItemPath": "ns=4;s=|var|CODESYS Control Win V3 x64.Application.PLC_PRG.iFaultCode",
+      "alarms": [
+        {
+          "name": "Startup_STO_Latch_100",
+          "mode": "Equal",
+          "setpointA": 100.0,
+          "priority": "Medium",
+          "label": "CODE 100: Safe Power-On STO Latch (R_TRIG Reset Req)"
+        },
+        {
+          "name": "Dual_EStop_201",
+          "mode": "Equal",
+          "setpointA": 201.0,
+          "priority": "Critical",
+          "label": "CODE 201: Dual-Channel E-Stop Depressed"
+        },
+        {
+          "name": "EStop_Wire_Discrepancy_202",
+          "mode": "Equal",
+          "setpointA": 202.0,
+          "priority": "Critical",
+          "label": "CODE 202: ISO 13849 Single-Ch E-Stop Wire Fault (50 ms)"
+        },
+        {
+          "name": "LOTO_Guard_Open_203",
+          "mode": "Equal",
+          "setpointA": 203.0,
+          "priority": "High",
+          "label": "CODE 203: LOTO Guard Open \u2014 STO Active"
+        }
+      ]
     },
     {
       "name": "HMI_Reset_PB",

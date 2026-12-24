@@ -6,31 +6,23 @@
 // ============================================================================
 PROGRAM PLC_PRG
 VAR
-    // Process & Safety Inputs (Published to Ignition 8.3 via OPC-UA)
     rCoilTempC          : REAL := 28.4;     // Live actuator temperature (deg C)
     rMotorCurrentA      : REAL := 4.2;      // Live motor phase current (Amps)
     xLotoGateClosed     : BOOL := TRUE;     // TRUE = Guard locked & LOTO key clear
-    xEStopCh1_NC        : BOOL := TRUE;     // Dual-channel E-Stop NC Contact 1 (1=Healthy)
-    xEStopCh2_NC        : BOOL := TRUE;     // Dual-channel E-Stop NC Contact 2 (1=Healthy)
-    xHmiResetBtn        : BOOL := FALSE;    // Momentary manual reset from Ignition HMI
+    xEStopCh1_NC        : BOOL := TRUE;     // Dual-channel E-Stop NC Contact 1 (TRUE=Healthy)
+    xEStopCh2_NC        : BOOL := TRUE;     // Dual-channel E-Stop NC Contact 2 (TRUE=Healthy)
+    xHmiResetBtn        : BOOL := FALSE;    // Manual reset input from Ignition HMI
+    iSimInjectMode      : INT  := 0;        // 0=Run, 1=44.2C, 2=24.7A, 3=LOTO, 4=50ms XOR
 
-    // Digital-Twin Fault Injection Selector (0=Nominal, 1=OverTemp >41.5C,
-    // 2=OverCurrent >20A, 3=LOTO Gate Open, 4=Single-Channel Wire Discrepancy)
-    iSimInjectMode      : INT  := 0;
-
-    // Fail-Safe Outputs & Latched Diagnostic Codes
     xSafetyRelayOut     : BOOL := FALSE;    // Master Safe-Torque-Off (STO) Contactor
     xFaultLatched       : BOOL := TRUE;     // Powers up in safe latched-off state
-    iFaultCode          : INT  := 100;      // 0=RUN_OK, 100=STARTUP_RESET_REQ,
-                                            // 201=DUAL_ESTOP, 202=CH_DISCREPANCY_50MS,
-                                            // 203=LOTO_GATE_OPEN, 204=THERMAL_TRIP_41_5C,
-                                            // 205=OVERCURRENT_SHEAR_20A
+    iFaultCode          : INT  := 100;      // 0=RUN_OK, 100=STARTUP, 201..205=Faults
 
-    fbResetRisingEdge   : R_TRIG;           // Prevents taped/stuck reset button auto-restart
-    fbDiscrepancyTimer  : TON;              // 50 ms dual-channel E-Stop skew timer
+    fbResetRisingEdge   : R_TRIG;           // Anti-tie-down rising-edge reset detector
+    fbDiscrepancyTimer  : TON;              // 50 ms dual-channel mismatch timer
 END_VAR
 
-// 1. Digital-Twin Fault Injector for Live HMI Verification
+// 1. Digital-Twin Fault Injector
 CASE iSimInjectMode OF
     0:
         rCoilTempC      := 29.8;
@@ -52,7 +44,7 @@ END_CASE;
 // 2. Dual-Channel E-Stop Cross-Monitoring (Trips if CH1 XOR CH2 > 50 ms)
 fbDiscrepancyTimer(IN := (xEStopCh1_NC XOR xEStopCh2_NC), PT := T#50MS);
 
-// 3. Deterministic Priority-Ordered Fault Latch
+// 3. Priority-Ordered Fail-Safe Fault Latch
 IF (NOT xEStopCh1_NC) AND (NOT xEStopCh2_NC) THEN
     xFaultLatched := TRUE;
     iFaultCode    := 201;
@@ -70,7 +62,7 @@ ELSIF rMotorCurrentA >= 20.0 THEN
     iFaultCode    := 205;
 END_IF;
 
-// 4. Anti-Tie-Down Rising-Edge Manual Reset (With Thermal & Current Hysteresis)
+// 4. Anti-Tie-Down Rising-Edge Manual Reset (With 1.5 C & 2.0 A Hysteresis)
 fbResetRisingEdge(CLK := xHmiResetBtn);
 IF fbResetRisingEdge.Q THEN
     IF xEStopCh1_NC AND xEStopCh2_NC AND (NOT fbDiscrepancyTimer.Q)
@@ -80,5 +72,5 @@ IF fbResetRisingEdge.Q THEN
     END_IF;
 END_IF;
 
-// 5. Final Safe-Torque-Off (STO) Output Stage
+// 5. Final Safe-Torque-Off (STO) Contactor Output
 xSafetyRelayOut := (NOT xFaultLatched) AND xEStopCh1_NC AND xEStopCh2_NC AND xLotoGateClosed;

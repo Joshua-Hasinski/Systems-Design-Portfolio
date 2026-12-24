@@ -1,0 +1,418 @@
+{
+  "custom": {},
+  "params": {},
+  "propConfig": {},
+  "props": {
+    "defaultSize": {
+      "height": 860,
+      "width": 940
+    }
+  },
+  "root": {
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#0F172A",
+        "color": "#F8FAFC",
+        "fontFamily": "Segoe UI, Roboto, Arial, sans-serif",
+        "overflow": "auto",
+        "padding": "16px"
+      }
+    },
+    "type": "ia.container.flex",
+    "children": [
+      {
+        "meta": {
+          "name": "HeaderTitle"
+        },
+        "position": {
+          "basis": "38px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "color": "#E2E8F0",
+            "fontSize": "18px",
+            "fontWeight": "700",
+            "marginBottom": "10px"
+          },
+          "text": "SAFETY CELL 01 \u2014 ISO 13849 DUAL-CHANNEL STO & THERMAL INTERLOCK HMI"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "StoMasterBanner"
+        },
+        "position": {
+          "basis": "56px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({[default]SafetyCell_01/Safety_Relay_Energized}, '#15803D', '#B91C1C')"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "if({[default]SafetyCell_01/Safety_Relay_Energized}, 'MASTER STO CONTACTOR: ENERGIZED \u2014 DRIVE ARMED (0: RUN_OK)', 'MASTER STO CONTACTOR: DE-ENERGIZED / SAFE-TORQUE-OFF LATCHED (CODE ' + toStr({[default]SafetyCell_01/Fault_Code_ID}) + ')')"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "border": "1px solid #475569",
+            "borderRadius": "6px",
+            "color": "#FFFFFF",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "marginBottom": "10px",
+            "padding": "10px 14px",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "TelemetryGridRow"
+        },
+        "position": {
+          "basis": "84px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "marginBottom": "10px"
+          },
+          "wrap": "nowrap"
+        },
+        "type": "ia.container.flex",
+        "children": [
+          {
+            "meta": {
+              "name": "TempCard"
+            },
+            "position": {
+              "basis": "25%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]SafetyCell_01/Coil_Temp_C} >= 41.5, '#991B1B', '#1E293B')"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "'COIL TEMP: ' + numberFormat({[default]SafetyCell_01/Coil_Temp_C}, '0.0') + ' C (Trip 41.5 C)'"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "border": "1px solid #334155",
+                "borderRadius": "6px",
+                "color": "#F8FAFC",
+                "fontSize": "13px",
+                "fontWeight": "600",
+                "marginRight": "8px",
+                "padding": "10px",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "CurrentCard"
+            },
+            "position": {
+              "basis": "25%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]SafetyCell_01/Actuator_Current_A} >= 20.0, '#991B1B', '#1E293B')"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "'MOTOR CURRENT: ' + numberFormat({[default]SafetyCell_01/Actuator_Current_A}, '0.0') + ' A (Trip 20.0 A)'"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "border": "1px solid #334155",
+                "borderRadius": "6px",
+                "color": "#F8FAFC",
+                "fontSize": "13px",
+                "fontWeight": "600",
+                "marginRight": "8px",
+                "padding": "10px",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "LotoCard"
+            },
+            "position": {
+              "basis": "25%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]SafetyCell_01/LOTO_Gate_Closed}, '#1E3A8A', '#B45309')"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]SafetyCell_01/LOTO_Gate_Closed}, 'LOTO GUARD: LOCKED (OK)', 'LOTO GUARD: OPEN (203)')"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "border": "1px solid #334155",
+                "borderRadius": "6px",
+                "color": "#F8FAFC",
+                "fontSize": "13px",
+                "fontWeight": "600",
+                "marginRight": "8px",
+                "padding": "10px",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "EStopCard"
+            },
+            "position": {
+              "basis": "25%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({[default]SafetyCell_01/EStop_CH1_NC} && {[default]SafetyCell_01/EStop_CH2_NC}, '#1E3A8A', '#991B1B')"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "'E-STOP NC: CH1=' + if({[default]SafetyCell_01/EStop_CH1_NC}, 'OK', 'OPEN') + ' | CH2=' + if({[default]SafetyCell_01/EStop_CH2_NC}, 'OK', 'OPEN')"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "border": "1px solid #334155",
+                "borderRadius": "6px",
+                "color": "#F8FAFC",
+                "fontSize": "13px",
+                "fontWeight": "600",
+                "padding": "10px",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ]
+      },
+      {
+        "meta": {
+          "name": "FaultDecoderBanner"
+        },
+        "position": {
+          "basis": "46px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "case({[default]SafetyCell_01/Fault_Code_ID}, 0, 'DIAGNOSTIC 0 [RUN_OK]: Dual-Channel Loop Closed, LOTO Locked, Temp & Current Nominal', 100, 'DIAGNOSTIC 100 [STARTUP_RESET_REQ]: Safe Power-On Latch Active \u2014 Cycle R_TRIG Reset Switch OFF -> ON', 201, 'DIAGNOSTIC 201 [DUAL_ESTOP]: Both NC E-Stop Channels Open', 202, 'DIAGNOSTIC 202 [CH_DISCREPANCY_50MS]: Single-Channel E-Stop Wire Fault > 50 ms (ISO 13849 XOR Trip)', 203, 'DIAGNOSTIC 203 [LOTO_GATE_OPEN]: Guard Door Open / Lockout Key Active', 204, 'DIAGNOSTIC 204 [THERMAL_TRIP_41_5C]: Coil >= 41.5 C Ceiling \u2014 Cool Below 40.0 C Before R_TRIG Reset', 205, 'DIAGNOSTIC 205 [OVERCURRENT_SHEAR_20A]: Motor >= 20.0 A Limit \u2014 Drop Below 18.0 A Before R_TRIG Reset', 'DIAGNOSTIC CODE: ' + toStr({[default]SafetyCell_01/Fault_Code_ID}))"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#1E293B",
+            "borderLeft": "4px solid #38BDF8",
+            "borderRadius": "4px",
+            "color": "#E2E8F0",
+            "fontSize": "13px",
+            "fontWeight": "600",
+            "marginBottom": "10px",
+            "padding": "10px 14px"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "ControlsBar"
+        },
+        "position": {
+          "basis": "92px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "row",
+          "style": {
+            "alignItems": "center",
+            "backgroundColor": "#1E293B",
+            "border": "1px solid #334155",
+            "borderRadius": "6px",
+            "marginBottom": "10px",
+            "padding": "12px 16px"
+          }
+        },
+        "type": "ia.container.flex",
+        "children": [
+          {
+            "meta": {
+              "name": "FaultModeSelector"
+            },
+            "position": {
+              "basis": "58%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]SafetyCell_01/Sim_Inject_Fault_Mode"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "Mode 0: NOMINAL RUN (29.8 C | 4.6 A | All Interlocks Healthy)",
+                  "value": 0
+                },
+                {
+                  "label": "Mode 1: INJECT THERMAL TRIP (44.2 C >= 41.5 C Limit -> Code 204)",
+                  "value": 1
+                },
+                {
+                  "label": "Mode 2: INJECT OVERCURRENT SHEAR (24.7 A >= 20.0 A Limit -> Code 205)",
+                  "value": 2
+                },
+                {
+                  "label": "Mode 3: INJECT LOTO GUARD OPEN (xLotoGateClosed := FALSE -> Code 203)",
+                  "value": 3
+                },
+                {
+                  "label": "Mode 4: INJECT SINGLE-CH E-STOP WIRE FAULT (CH1 XOR CH2 > 50 ms -> Code 202)",
+                  "value": 4
+                }
+              ],
+              "style": {
+                "fontSize": "13px",
+                "fontWeight": "600",
+                "marginRight": "16px"
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "name": "AntiTieDownResetToggle"
+            },
+            "position": {
+              "basis": "38%",
+              "grow": 0
+            },
+            "propConfig": {
+              "props.selected": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[default]SafetyCell_01/HMI_Reset_PB"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "label": {
+                "position": "right",
+                "text": "MANUAL R_TRIG RESET (Cycle OFF -> ON -> OFF)"
+              },
+              "style": {
+                "color": "#F8FAFC",
+                "fontSize": "13px",
+                "fontWeight": "700"
+              }
+            },
+            "type": "ia.input.toggle-switch"
+          }
+        ]
+      },
+      {
+        "meta": {
+          "name": "LiveAlarmTable"
+        },
+        "position": {
+          "basis": "380px",
+          "grow": 1
+        },
+        "props": {},
+        "type": "ia.display.alarmstatustable"
+      }
+    ]
+  }
+}
